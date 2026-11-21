@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import argparse
@@ -153,6 +154,57 @@ if __name__ == "__main__":
                   f"Duration: {video['duration']:>10.2f}s | "
                   f"Path: {os.path.basename(video['path'])}")
         print("-" * 80)
+
+        # Offer to move top X files to a mode-named subfolder
+        try:
+            move_count_str = input(f"\nMove top videos to a '{sort_by}' subfolder? "
+                                   f"(Enter a number, or press Enter to skip): ").strip()
+        except EOFError:
+            move_count_str = ""
+
+        if move_count_str:
+            try:
+                move_count = int(move_count_str)
+            except ValueError:
+                print("Invalid number. Skipping move.")
+                move_count = 0
+
+            if move_count <= 0:
+                print("Moving videos skipped.")
+            else:
+                mode_label = {
+                    'bitrate': 'Top bitrate',
+                    'filesize': 'Top filesize',
+                    'duration': 'Top duration'
+                }[sort_by]
+                target_subfolder = os.path.join(target_folder, mode_label)
+                os.makedirs(target_subfolder, exist_ok=True)
+
+                moved = 0
+                skipped = 0
+                for video in video_data[:move_count]:
+                    source_path = video['path']
+                    file_name = os.path.basename(source_path)
+                    dest_path = os.path.join(target_subfolder, file_name)
+
+                    if os.path.abspath(source_path) == os.path.abspath(dest_path):
+                        skipped += 1
+                        continue
+
+                    if os.path.exists(dest_path):
+                        print(f"Skipped (already exists in subfolder): {file_name}")
+                        skipped += 1
+                        continue
+
+                    try:
+                        shutil.move(source_path, dest_path)
+                        video['path'] = dest_path
+                        print(f"Moved: {file_name} -> {mode_label}\\")
+                        moved += 1
+                    except Exception as e:
+                        print(f"Error moving {file_name}: {e}")
+
+                print(f"Moved {moved} file(s) to '{mode_label}' subfolder. Skipped {skipped}.")
 
         # Ask to open a file
         try:
