@@ -5,6 +5,7 @@ A collection of utility scripts to automate tasks, process media, and streamline
 ## Table of Contents
 
 - [Credit Card Utilities](#credit-card-utilities)
+- [Disable Windows Annoyances](#disable-windows-annoyances)
 - [Extract Subtitles](#extract-subtitles)
 - [Git Projects Automation](#git-projects-automation)
 - [POS Translate](#pos-translate)
@@ -12,6 +13,7 @@ A collection of utility scripts to automate tasks, process media, and streamline
 - [Split M4B](#split-m4b)
 - [SVG to PNG Converter](#svg-to-png-converter)
 - [Subtitle Translate](#subtitle-translate)
+- [Teams Notify](#teams-notify)
 - [VHDX Compactor](#vhdx-compactor)
 - [Video Metadata Analyzer](#video-metadata-analyzer)
 - [WebSocket Client and Server](#websocket-client-and-server)
@@ -22,6 +24,12 @@ A collection of utility scripts to automate tasks, process media, and streamline
 This script (`credit_card_utils.py`) is a Python-based tool to validate and generate credit card numbers using the Luhn algorithm.
 
 For more details, see the [Credit Card Utilities README](CreditCardUtils/README.md).
+
+## Disable Windows Annoyances
+
+This script (`DisableWindowsAnnoyances.ps1`) is a PowerShell tool that disables Windows UAC prompts and other interruptions, designed to be run repeatedly by a scheduled task.
+
+For more details, see the [Disable Windows Annoyances README](DisableWindowsAnnoyances/README.md).
 
 ## Extract Subtitles
 
@@ -64,6 +72,12 @@ For more details, see the [SVG to PNG Converter README](SVG-to-PNG/README.md).
 This collection contains scripts for automated subtitle translation using either Google Translate or context-aware LLMs.
 
 For more details, see the [Subtitle Translate README](SubtitleTranslate/README.md).
+
+## Teams Notify
+
+This script (`teams_notify.py`) is a Python-based tool to forward Windows toast notifications, such as Microsoft Teams messages and calls, to Pushbullet as soon as they arrive.
+
+For more details, see the [Teams Notify README](TeamsNotify/README.md).
 
 ## VHDX Compactor
 
